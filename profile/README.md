@@ -1,28 +1,33 @@
 # InnerLayer
 
-InnerLayer ist eine lokale Wissens- und Suchschicht für Unternehmen. Bestehende KI-Assistenten greifen darüber per Model Context Protocol (MCP) auf interne Dokumente zu, ohne dass ein eigenes Sprachmodell betrieben oder der gesamte Datenbestand in eine externe Cloud verschoben werden muss.
+**Die Wissensschicht für Unternehmen.**
 
-## Schwerpunkte
+InnerLayer verbindet bestehende KI-Assistenten direkt mit dem eigenen Unternehmenswissen, lokal betrieben und ohne neues Werkzeug im Alltag.
 
-- **Hybride Suche ohne eigenes Sprachmodell:** Kombination aus semantischer Suche, Stichwortsuche (BM25) und exakter Code- und Belegnummern-Erkennung.
-- **Lokaler Betrieb:** Indexierung und Suche laufen auf eigener Hardware beim Unternehmen.
-- **Nachprüfbare Qualität:** Messprotokolle, statistische Auswertungen und Reproduktionsanleitungen liegen öffentlich vor.
+## Was wir anbieten
 
-## Öffentliche Repositories
+- **Für Mitarbeitende:** Gezielte Antworten aus dem eigenen Unternehmenswissen mit direktem Quellenbeleg. Direkt in der vorhandenen KI (ChatGPT, Claude, Microsoft Copilot), ohne neues Chatfenster, ohne neues Sprachmodell und ohne Datenabfluss.
+- **Für die Geschäftsführung:** Klare Analysen und Kennzahlen direkt aus den eigenen Dokumenten, Tabellen und Geschäftsdaten.
 
-| Repository | Inhalt |
-|---|---|
-| [`benchmarks`](https://github.com/innerlayer/benchmarks) | Messprotokoll, gepaarte Benchmark-Ergebnisse (EnterpriseRAG-Bench, deutsche MTEB-Retrieval-Datensätze), Auswertungsskripte und Reproduktionsanleitung |
+## Belegte Wirkung im Benchmark
 
-## Benchmarks im Überblick
+Auf dem öffentlichen **EnterpriseRAG-Bench** (511.962 Dokumente aus 9 Unternehmensquellen, 500 Fragen) macht InnerLayer jedes geprüfte Sprachmodell deutlich treffsicherer und gleichzeitig günstiger. Im gepaarten Vergleich gegen dasselbe Modell ohne Suchindex (`grep` und Dateilesen) gewinnt jedes getestete System auf dem unabhängigen Testteil (282 Fragen) **+20,2 bis +32,2 Punkte**:
 
-Auf dem öffentlichen **EnterpriseRAG-Bench** (511.962 Dokumente aus 9 Quellen, 500 Fragen) verbessert InnerLayer im gepaarten Vergleich jedes geprüfte Modell gegenüber demselben Agenten ohne Suchindex (`grep` und Dateilesen) um **+20,2 bis +32,2 Punkte** auf dem unabhängigen Testteil (282 Fragen, alle 95-%-Bootstrap-Intervalle klar über Null).
+| Modell | Ohne Suchindex | Mit InnerLayer v3 | Gewinn auf Testteil (95-%-KI) |
+|---|---:|---:|---:|
+| Claude Fable 5.2 | 68,5 | **90,5** | **+20,2** (14,3 bis 26,1) |
+| Claude Opus 5.5 | 64,7 | **89,7** | **+24,5** (18,6 bis 30,6) |
+| Claude Sonnet 5.5 | 57,7 | **85,1** | **+24,6** (18,4 bis 30,7) |
+| GPT-6.2 Sol | 57,7 | **83,2** | **+28,6** (22,6 bis 34,6) |
+| Claude Haiku 5.5 | 49,6 | **80,5** | **+32,2** (25,6 bis 38,9) |
 
-> **Transparenzhinweis (Stand 08.12.2026):** Die hier dokumentierten EnterpriseRAG-Bench-Läufe sind intern gemessen (Richter: Claude Haiku 5.5 mit Nachprüfung jedes Nein durch Claude Opus 5.5). Die Veröffentlichung der offiziellen Bewertung durch Onyx auf dem [HuggingFace-Leaderboard](https://huggingface.co/spaces/onyx-dot-app/EnterpriseRAG-Bench-Leaderboard) steht noch aus.
+**Kleines Modell mit InnerLayer schlägt großes Modell ohne Suche:** Auf denselben 490 Fragen erreicht Claude Haiku 5.5 mit InnerLayer **80,7 Punkte** für rund 1 Cent je Frage, während Claude Fable 5.2 ohne Suchindex auf **69,9 Punkte** für 1,71 USD kommt (über **134-mal teurer**).
 
-Alle Tabellen, Konfidenzintervalle, Grenzen der Messung und Skripte stehen im Repository [`innerlayer/benchmarks`](https://github.com/innerlayer/benchmarks).
+> **Hinweis zum Messstand (08.12.2026):** Die gezeigten EnterpriseRAG-Bench-Läufe sind intern gemessen (Richter: Claude Haiku 5.5 mit Nachprüfung jedes Nein durch Claude Opus 5.5). Die Veröffentlichung der offiziellen Auswertung durch Onyx auf dem HuggingFace-Leaderboard steht noch aus.
+
+Alle Methodikdetails, Konfidenzintervalle, deutsche Retrieval-Benchmarks und Prüfskripte liegen öffentlich in [`InnerLayer/benchmarks`](https://github.com/InnerLayer/benchmarks).
 
 ## Kontakt
 
 - Website: [innerlayer.de](https://innerlayer.de)
-- Fragen zu Benchmarks und Reproduzierbarkeit: über ein Issue in [`innerlayer/benchmarks`](https://github.com/innerlayer/benchmarks/issues)
+- Fragen zu Benchmarks: [Issues in `InnerLayer/benchmarks`](https://github.com/InnerLayer/benchmarks/issues)
