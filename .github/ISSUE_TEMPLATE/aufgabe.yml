@@ -1,0 +1,39 @@
+name: Aufgabe
+description: Ein Ergebnis vorschlagen und überprüfbare Akzeptanzkriterien festhalten.
+title: "[Aufgabe] "
+body:
+  - type: textarea
+    id: ziel
+    attributes:
+      label: Ziel
+      description: Welches Ergebnis wird gebraucht und warum?
+    validations:
+      required: true
+  - type: textarea
+    id: umfang
+    attributes:
+      label: Umfang
+      description: Was gehört zur Aufgabe? Wo liegt die Grenze?
+    validations:
+      required: true
+  - type: textarea
+    id: akzeptanz
+    attributes:
+      label: Akzeptanzkriterien
+      description: Woran erkennt das Team, dass die Aufgabe fertig ist?
+      placeholder: Beschreibe je Zeile ein überprüfbares Ergebnis.
+    validations:
+      required: true
+  - type: input
+    id: verantwortlich
+    attributes:
+      label: Verantwortliche Person
+      description: Nenne den GitHub-Account, falls die Zuständigkeit schon geklärt ist.
+  - type: textarea
+    id: bezuege
+    attributes:
+      label: Abhängigkeiten und Belege
+      description: Verlinke bei Bedarf verwandte Issues, PRs oder freigegebene Unterlagen.
+  - type: markdown
+    attributes:
+      value: Verwende nur Informationen, die für die Leser dieses Issues freigegeben sind.

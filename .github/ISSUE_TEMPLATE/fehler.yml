@@ -1,0 +1,38 @@
+name: Fehler melden
+description: Einen Fehler so beschreiben, dass das Team ihn nachvollziehen kann.
+title: "[Fehler] "
+body:
+  - type: markdown
+    attributes:
+      value: Entferne Zugangsdaten, personenbezogene Daten und vertrauliche Inhalte. Melde Sicherheitslücken über den vorgesehenen privaten Kanal.
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachvollziehen
+      description: Welche Schritte führen zum Fehler?
+    validations:
+      required: true
+  - type: textarea
+    id: beobachtet
+    attributes:
+      label: Beobachtetes Verhalten
+      description: Was passiert? Füge bei Bedarf eine bereinigte Fehlermeldung hinzu.
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Erwartetes Verhalten
+      description: Was sollte stattdessen passieren? Daran prüft das Team die Korrektur.
+    validations:
+      required: true
+  - type: input
+    id: umgebung
+    attributes:
+      label: Version und Umgebung
+      description: Nenne die betroffene Version, den Commit oder die Umgebung, soweit bekannt.
+  - type: textarea
+    id: auswirkung
+    attributes:
+      label: Auswirkung
+      description: Wer ist betroffen? Gibt es einen vorläufigen Workaround?
