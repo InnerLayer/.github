@@ -1,5 +1,7 @@
 # InnerLayer
 
+**[InnerLayer | Team & Entwicklung](https://github.com/orgs/InnerLayer/projects/2)**
+
 **Die Wissensschicht für Unternehmen.**
 
 - **Für Mitarbeitende:** Gezielte Antworten aus dem eigenen Unternehmenswissen mit Quellenbeleg. Direkt in ChatGPT, Claude oder Microsoft Copilot, ohne neues Chatfenster, ohne neues Sprachmodell und ohne Datenabfluss.
