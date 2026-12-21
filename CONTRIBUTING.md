@@ -37,3 +37,9 @@ Bei einem länger inaktiven PR entscheidet das Team, ob jemand ihn übernimmt, o
 ## Sicherheit und Datenschutz
 
 Verwende in Issues, Pull Requests, Screenshots und Logs nur Daten, die für die jeweiligen Leser freigegeben sind. Entferne Zugangsdaten, personenbezogene Daten und vertrauliche Kundeninformationen. Melde vermutete Sicherheitslücken über den im Repository dafür vorgesehenen privaten Kanal. Falls kein Kanal angegeben ist, frage die Maintainer privat nach dem Meldeweg.
+
+## Organisationsweite Codevorgabe für Agenten
+
+Für neuen und geänderten Code verwenden alle Agenten nach Möglichkeit Englisch, auch für Bezeichner und interne Meldungen. Sie schreiben keine Codekommentare, Docstrings oder Print-Anweisungen wie `print` oder `console.log`. Erforderliche Syntax, externe Schnittstellen und lokalisierte Texte bleiben erhalten. Wer Aufgaben delegiert, gibt die Regel an alle beteiligten Agenten weiter.
+
+Beim Anlegen eines Repos und bei Regeländerungen übernimmt die verantwortliche Person die Abschnitte „InnerLayer coding standard“ und „InnerLayer project workflow“ aus [AGENTS.md](AGENTS.md) in `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` und `.github/copilot-instructions.md`. Für weitere Agenten hinterlegt sie dieselben beiden Abschnitte in deren Startanweisungen. Im Review prüfen wir die Übereinstimmung und den geänderten Code.
